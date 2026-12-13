@@ -1,0 +1,15 @@
+# Dependencias de Node (Frontend)
+node_modules/
+dist/
+.angular/
+
+# Archivos de compilación de Java (Backend)
+build/
+.gradle/
+bin/
+*.log
+
+# Archivos de entorno y configuraciones sensibles
+.env
+*.properties
+!application.properties

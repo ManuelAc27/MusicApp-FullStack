@@ -1,0 +1,140 @@
+<div class="login-container">
+  
+  <!-- Panel izquierdo: Branding -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <div class="logo-circle">🎵</div>
+      <h1>MusicApp</h1>
+      <p class="brand-tagline">Tu música, tu estilo, tu momento.</p>
+      
+      <div class="brand-features">
+        <div class="feature">
+          <span class="feature-icon">♪</span>
+          <span>Millones de canciones</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">★</span>
+          <span>Playlists personalizadas</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">☊</span>
+          <span>Sin anuncios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel derecho: Formulario -->
+  <div class="form-panel">
+    <div class="form-card">
+
+      <!-- Tabs para cambiar entre Login y Registro (Ocultos en modo recuperar) -->
+      <div class="tabs" *ngIf="modo !== 'recuperar'">
+        <button class="tab" [class.active]="modo === 'login'" (click)="cambiarModo('login')">
+          Iniciar Sesión
+        </button>
+        <button class="tab" [class.active]="modo === 'registro'" (click)="cambiarModo('registro')">
+          Registrarse
+        </button>
+      </div>
+
+      <!-- Título dinámico -->
+      <div class="form-header">
+        <h2>
+          {{ modo === 'login' ? 'Bienvenido de nuevo' : (modo === 'registro' ? 'Crea tu cuenta' : 'Recuperar Contraseña') }}
+        </h2>
+        <p>
+          {{ modo === 'login' ? 'Ingresa tus credenciales para continuar' : (modo === 'registro' ? 'Regístrate para empezar a escuchar' : 'Recupera el acceso a tu cuenta') }}
+        </p>
+      </div>
+
+      <!-- ============ FORMULARIO DE LOGIN ============ -->
+      <form *ngIf="modo === 'login'" (ngSubmit)="onLogin()" class="login-form">
+        <div class="input-group">
+          <label for="correo-login">Correo electrónico</label>
+          <input id="correo-login" type="email" [(ngModel)]="correo" name="correo" placeholder="tucorreo@test.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+          <label for="password-login">Contraseña</label>
+          <input id="password-login" type="password" [(ngModel)]="password" name="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <div style="text-align: right; margin-bottom: 15px;">
+          <a href="javascript:void(0)" (click)="cambiarModo('recuperar')" style="color: #a855f7; font-size: 13px; text-decoration: none;">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" [disabled]="cargando" class="btn-submit">
+          {{ cargando ? 'Iniciando...' : 'Iniciar Sesión' }}
+        </button>
+      </form>
+
+      <!-- ============ FORMULARIO DE REGISTRO ============ -->
+      <form *ngIf="modo === 'registro'" (ngSubmit)="onRegistro()" class="login-form">
+        <div class="input-group">
+          <label for="nombre-registro">Nombre completo</label>
+          <input id="nombre-registro" type="text" [(ngModel)]="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name">
+        </div>
+
+        <div class="input-group">
+          <label for="correo-registro">Correo electrónico</label>
+          <input id="correo-registro" type="email" [(ngModel)]="correo" name="correo" placeholder="tucorreo@test.com" autocomplete="email">
+        </div>
+
+        <div class="input-group">
+          <label for="password-registro">Contraseña</label>
+          <input id="password-registro" type="password" [(ngModel)]="password" name="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+        </div>
+
+        <div class="input-group">
+          <label for="confirmar-registro">Confirmar contraseña</label>
+          <input id="confirmar-registro" type="password" [(ngModel)]="confirmarPassword" name="confirmarPassword" placeholder="Repite tu contraseña" autocomplete="new-password">
+        </div>
+
+        <button type="submit" [disabled]="cargando" class="btn-submit">
+          {{ cargando ? 'Creando cuenta...' : 'Crear Cuenta' }}
+        </button>
+      </form>
+
+      <!-- ============ FORMULARIO DE RECUPERACIÓN ============ -->
+      <div *ngIf="modo === 'recuperar'" class="login-form">
+        
+        <!-- PASO 1: Pedir Correo -->
+        <div *ngIf="pasoRecuperacion === 1">
+          <div class="input-group">
+            <label>Correo electrónico</label>
+            <input type="email" [(ngModel)]="correo" placeholder="Ingresa tu correo registrado">
+          </div>
+          <button type="button" (click)="solicitarCodigo()" [disabled]="cargando" class="btn-submit">
+            {{ cargando ? 'Enviando...' : 'Enviar Código' }}
+          </button>
+        </div>
+
+        <!-- PASO 2: Pedir Código y Nueva Contraseña -->
+        <div *ngIf="pasoRecuperacion === 2">
+          <div class="input-group">
+            <label>Código de verificación (Revisa tu correo)</label>
+            <input type="text" [(ngModel)]="codigoRecuperacion" placeholder="Ej: 123456">
+          </div>
+          <div class="input-group">
+            <label>Nueva Contraseña</label>
+            <input type="password" [(ngModel)]="nuevaPassword" placeholder="Tu nueva contraseña">
+          </div>
+          <button type="button" (click)="cambiarContrasena()" [disabled]="cargando" class="btn-submit">
+            {{ cargando ? 'Cambiando...' : 'Cambiar Contraseña' }}
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <a href="javascript:void(0)" (click)="cambiarModo('login')" style="color: #a7a7a7; font-size: 13px; text-decoration: none;">Volver al inicio de sesión</a>
+        </div>
+      </div>
+
+      <!-- Mensajes -->
+      <p class="error-mensaje" *ngIf="errorMensaje">⚠️ {{ errorMensaje }}</p>
+      <p class="exito-mensaje" *ngIf="exitoMensaje">✓ {{ exitoMensaje }}</p>
+
+    </div>
+  </div>
+
+</div>

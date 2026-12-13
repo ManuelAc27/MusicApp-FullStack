@@ -1,0 +1,378 @@
+/* ==================== CONTENEDOR GENERAL ==================== */
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: radial-gradient(circle at 20% 0%, #2a1a3e 0%, #121212 45%);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ==================== PANEL IZQUIERDO (BRANDING) ==================== */
+.brand-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+  max-width: 400px;
+}
+
+.logo-circle {
+  font-size: 72px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.6));
+}
+
+.brand-content h1 {
+  font-size: 52px;
+  margin: 0 0 12px 0;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-tagline {
+  font-size: 18px;
+  color: #b8b8b8;
+  margin: 0 0 48px 0;
+}
+
+.brand-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  color: #d1d1d1;
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  font-size: 18px;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+  flex-shrink: 0;
+}
+
+/* ==================== PANEL DERECHO (FORMULARIO) ==================== */
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.form-card {
+  background-color: #181818;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  border: 1px solid #282828;
+  box-sizing: border-box;
+}
+
+/* ==================== TABS ==================== */
+.tabs {
+  display: flex;
+  background-color: #0f0f0f;
+  border-radius: 500px;
+  padding: 5px;
+  margin-bottom: 28px;
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #a7a7a7;
+  padding: 12px;
+  border-radius: 500px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+
+.tab:hover {
+  color: #fff;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+}
+
+/* ==================== HEADER DEL FORM ==================== */
+.form-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.form-header h2 {
+  font-size: 24px;
+  margin: 0 0 6px 0;
+  font-weight: 700;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: #a7a7a7;
+  margin: 0;
+}
+
+/* ==================== INPUTS ==================== */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  color: #a7a7a7;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: #242424;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #a855f7;
+  background-color: #2a2a2a;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.input-group input::placeholder {
+  color: #6a6a6a;
+}
+
+/* ==================== BOTÓN PRINCIPAL ==================== */
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+  color: #fff;
+  border: none;
+  border-radius: 500px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+  font-family: inherit;
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.6);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== MENSAJES ==================== */
+.error-mensaje {
+  color: #ff5252;
+  font-size: 13px;
+  margin: 16px 0 0 0;
+  text-align: center;
+  padding: 10px;
+  background-color: rgba(255, 82, 82, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 82, 82, 0.3);
+}
+
+.exito-mensaje {
+  color: #4ade80;
+  font-size: 13px;
+  margin: 16px 0 0 0;
+  text-align: center;
+  padding: 10px;
+  background-color: rgba(74, 222, 128, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+/* ==================== HINT DE DEMO ==================== */
+.demo-hint {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #282828;
+}
+
+.demo-hint p {
+  color: #6a6a6a;
+  font-size: 12px;
+  margin: 0;
+}
+
+.demo-hint strong {
+  color: #a855f7;
+}
+
+/* ==================== RESPONSIVE TABLET / PANTALLAS MEDIANAS ==================== */
+@media (max-width: 900px) {
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 40px 20px 20px 20px;
+    text-align: center;
+  }
+
+  .brand-content h1 {
+    font-size: 38px;
+  }
+
+  .brand-tagline {
+    margin-bottom: 16px;
+  }
+
+  .brand-features {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 20px;
+    align-items: flex-start;
+  }
+
+  .form-card {
+    padding: 28px 24px;
+  }
+}
+
+/* ==================== RESPONSIVE MÓVILES (CELULARES) ==================== */
+@media (max-width: 600px) {
+  .brand-panel {
+    padding: 24px 16px 8px 16px;
+  }
+
+  .brand-panel::before {
+    width: 240px;
+    height: 240px;
+    top: -60px;
+    left: -60px;
+  }
+
+  .logo-circle {
+    font-size: 44px;
+    margin-bottom: 8px;
+  }
+
+  .brand-content h1 {
+    font-size: 30px;
+    margin-bottom: 4px;
+  }
+
+  .brand-tagline {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .form-panel {
+    padding: 12px 14px 32px 14px;
+  }
+
+  .form-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .tabs {
+    margin-bottom: 20px;
+    padding: 4px;
+  }
+
+  .tab {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .form-header {
+    margin-bottom: 20px;
+  }
+
+  .form-header h2 {
+    font-size: 20px;
+  }
+
+  .form-header p {
+    font-size: 13px;
+  }
+
+  .input-group {
+    margin-bottom: 14px;
+  }
+
+  .input-group input {
+    padding: 12px 14px;
+    font-size: 16px; /* Evita zoom automático en iOS */
+  }
+
+  .btn-submit {
+    padding: 13px;
+    font-size: 14px;
+  }
+}
